@@ -33,7 +33,8 @@ $expectedRefs = @(
     "taxonomy-guide.md",
     "frontmatter-spec.md",
     "mcp-troubleshooting.md",
-    "examples.md"
+    "examples.md",
+    "external-skill-interop.md"
 )
 foreach ($ref in $expectedRefs) {
     $refPath = Join-Path $skillRoot "references\$ref"
@@ -81,6 +82,18 @@ if ($mapTemplate -notmatch '(?s)^---\r?\n.*?\r?\n---\r?\n> \[!FOCUS\]') {
 }
 if ($generalTemplate -notmatch '(?m)^對應版本:' -or $generalTemplate -notmatch '(?m)^關聯PR:') {
     $errors.Add("Technical document template must support code-version evidence")
+}
+$extArtifactPath = Join-Path $templateDir "外部成果.md"
+if (-not (Test-Path $extArtifactPath)) {
+    $errors.Add("Missing external skill artifact template: resources\templates\外部成果.md")
+} else {
+    $extArtifactTemplate = [System.IO.File]::ReadAllText($extArtifactPath, [System.Text.Encoding]::UTF8)
+    if ($extArtifactTemplate -notmatch '(?m)^類型:\s*外部成果' -or
+        $extArtifactTemplate -notmatch '(?m)^來源Skill:' -or
+        $extArtifactTemplate -notmatch '(?m)^權威來源:' -or
+        $extArtifactTemplate -notmatch '(?m)^關聯識別碼:') {
+        $errors.Add("External artifact template must contain 類型: 外部成果, 來源Skill, 權威來源, and 關聯識別碼")
+    }
 }
 
 # 6. Check SKILL.md and examples.md rules alignment

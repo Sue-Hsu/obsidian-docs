@@ -2,6 +2,16 @@
 
 本文件依倒序記錄 `obsidian-docs` 技能之重大變更與版本歷程。
 
+## [2.14.0] - 2026-12-05
+
+### 外部 Skill 協作與文件治理相容性升級 (External Skill Interoperability)
+- 新增按需載入協作規範：建立 `references/external-skill-interop.md`，定義低耦合跨 Skill 職責邊界、三種成果承接模式（整合既有文件／獨立外部成果／Repo 雙軌索引）、SSOT 權威來源協調、細粒度識別碼保留與六維狀態語意分離。
+- 新增通用外部成果範本：建立 `resources/templates/外部成果.md`（類型 `外部成果`），保留外部 Skill 原有章節、表單、矩陣（如 RTM）、圖表與識別碼，並支援來源與權威來源追蹤欄位。
+- 規格與分類對齊：更新 `SKILL.md`、`references/frontmatter-spec.md`、`references/taxonomy-guide.md` 與 `resources/templates/通用文件.md`。
+- 自動化驗證擴充：更新 `scripts/test-skill.ps1` 納入 `external-skill-interop.md` 與 `外部成果.md` 結構檢查。
+
+---
+
 ## [2.13.0] - 2026-10-23
 
 ### 增量資安評估架構、基準保存與去外部 Skill 依賴升級 (Baseline & Incremental Security Architecture)

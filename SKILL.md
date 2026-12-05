@@ -166,6 +166,7 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
 | **資安首篇態勢儀表板** | `70 資安審查/` | `資安總覽.md` | [security.md](references/examples/security.md) #範例一 | `SEC-000-資安審查總覽.md` | `類型: 資安總覽`、覆蓋矩陣、未結案弱點、受控證據、放行建議與發布授權分離 |
 | **具體工具掃描與複測** | `70 資安審查/` | `資安審查.md` | [security.md](references/examples/security.md) #範例二 | `SEC-<流水號>-<主題>.md` | `類型: 資安審查`、10 大標準欄位、三軸 Findings、實測日誌證據 |
 | **對外公開交付與手冊** | `50 專案文件/05 對外發布/` | `通用文件.md` | [release.md](references/examples/release.md) #範例二 | `USER-GUIDE.md` 等 | `密等: 公開`、`發布狀態: 已發布`、敏感資訊脫敏與死鏈隔離 |
+| **外部 Skill 專業成果承接** | 依用途置於 `15`/`20`/`30`/`50` 等對應目錄 | `外部成果.md` | [external-skill-interop.md](references/external-skill-interop.md) | `<類型前綴>-<主題>.md` | `類型: 外部成果`、保留原始結構/識別碼與 `權威來源`、按需讀取協作指南 |
 | **全域外部資源與工具評估** | `※_外部評估/<大主題領域>/` | `外部評估.md` | [external-eval.md](references/examples/external-eval.md) #範例一 | `EVA-<日期>-<主題>-<類型>.md` | `類型: 外部評估`、`評估主題`、`來源網址`、獨立頂層庫 |
 
    - 範本解析優先級：
@@ -238,12 +239,18 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
 
 ---
 
-## 跨代理人與開發工作流協作原則 (Cross-Agent & Workflow Collaboration)
+## 跨代理人與外部 Skill 協作原則 (Cross-Agent & External Skill Interoperability)
 
-1. 職責互補，單一骨架：
-   - 外部初始化與工作流工具：負責 Repo 程式碼專案初始化、建立最小 Obsidian 專案入口，並支援當前 Agent 直接工作或主導派工。
-   - `obsidian-docs`：負責 Vault 分類演進、自適應子目錄架構、Doc-as-Code、ISO 文件管制、按需發布與換窗焦點指針同步。
-2. 無縫共存與相容性保證：
-   - 專案資料夾命名統一採用 `YYYY-MM_<專案名稱>`，與各類專案管理模式完全相容。
-   - 使用任務卡時，任務卡為進度的單一事實來源；專案地圖透過 `> [!FOCUS]` 指針與 Dataview 進行高效率索引，保持焦點與來源文件一致。
-   - 技能自包含性：obsidian-docs 具備獨立自包含之文檔治理能力，不依賴特定外部技能的存在即可獨立運行。
+1. 低耦合職責邊界：
+   - 外部領域 Skill（需求分析、系統設計、開發規劃、程式碼審查、測試、資安、部署等）：負責領域分析方法、工作流程、專業內容產出與品質判斷；`obsidian-docs` 尊重其原有結構與授權，不要求外部 Skill 修改自身提示詞。
+   - `obsidian-docs`：負責文件治理、Vault 分類演進、索引、版本追溯、狀態管理、發布檢核與跨視窗交接。
+2. 成果承接與雙軌協調：
+   - 依內容用途與生命週期，彈性選擇：更新既有專用文件、以 `resources/templates/外部成果.md` 建立獨立成果並保留原始表單/矩陣/圖表、或留存於 Repo／工作目錄並於 Obsidian 維護索引與收斂摘要。
+   - 明確標註權威來源 (SSOT)，避免同一資料在 Repo 與 Obsidian 雙寫失真。
+3. 識別碼與狀態語意分離：
+   - 保留外部 Skill 原有的細粒度識別碼（如 `FR-*`、`NFR-*`、`AC-*`、`TC-*`、`DEC-*`）與追溯鏈。
+   - 嚴格區分「文件狀態」、「分析結論」、「實作進度」、「驗證結果」、「使用者確認」與「發布授權」的語意。
+4. 漸進式載入與獨立運行保證：
+   - 詳細路由決策、Repo 雙軌協調與常見外部 Skill 映射，請於需要跨 Skill 協作時按需讀取 [references/external-skill-interop.md](references/external-skill-interop.md)。
+   - 無縫共存：專案資料夾命名統一採用 `YYYY-MM_<專案名稱>`；任務卡為進度的單一事實來源，專案地圖透過 `> [!FOCUS]` 指針與 Dataview 索引。
+   - 技能自包含性：即使外部 Skill 未安裝或暫時不可用，`obsidian-docs` 仍具備獨立完成所有文件治理與開發輔助的能力。
