@@ -141,7 +141,23 @@ foreach ($tmpl in $existingTemplates) {
     }
 }
 
-# 8. Output results
+# 8. Check Markdown table wiki-links use escaped pipes (\|)
+$tableCheckFiles = @()
+$tableCheckFiles += Get-ChildItem -Path $templateDir -Filter "*.md"
+$examplesDir = Join-Path $skillRoot "references\examples"
+if (Test-Path $examplesDir) {
+    $tableCheckFiles += Get-ChildItem -Path $examplesDir -Filter "*.md"
+}
+foreach ($f in $tableCheckFiles) {
+    $lines = [System.IO.File]::ReadAllLines($f.FullName, [System.Text.Encoding]::UTF8)
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match '^\|.*\[\[[^\]\\]+\|') {
+            $errors.Add("Unescaped wiki-link pipe inside Markdown table at $($f.Name):$($i + 1) (use [[path\|alias]])")
+        }
+    }
+}
+
+# 9. Output results
 if ($errors.Count -eq 0) {
     Write-Host "[SUCCESS] All verification checks passed!" -ForegroundColor Green
     exit 0

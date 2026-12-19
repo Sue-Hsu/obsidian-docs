@@ -91,8 +91,8 @@
 
 | 弱點編號 | 弱點類型 / CWE | 風險等級 | 影響元件或檔案 | 弱點確認狀態 | 修復狀態 | 複測狀態 | 處置策略與進度 | 對應協作任務 | 來源報告 |
 |---|---|---|---|---|---|---|---|---|---|
-| FIND-01 | CWE-523 Missing HSTS Header | 低危 (Low) | `public/_headers` | 已確認 | 修復中 | 未複測 | 已配置候選標頭，排定部署後複測 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-012-安全標頭調整|COLLAB-012]] | [[2026-10_ecommerce-web/70 資安審查/SEC-004-ZAP動態檢測結果|SEC-004]] |
-| FIND-02 | CWE-1395 Dev Dependency Notice | 資訊 (Info) | `package.json (bundler)` | 已確認 | 待修復 | 未複測 | 列入下個迭代套件定期升級排程 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-015-套件定期更新|COLLAB-015]] | [[2026-10_ecommerce-web/70 資安審查/SEC-005-相依套件漏洞檢測|SEC-005]] |
+| FIND-01 | CWE-523 Missing HSTS Header | 低危 (Low) | `public/_headers` | 已確認 | 修復中 | 未複測 | 已配置候選標頭，排定部署後複測 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-012-安全標頭調整\|COLLAB-012]] | [[2026-10_ecommerce-web/70 資安審查/SEC-004-ZAP動態檢測結果\|SEC-004]] |
+| FIND-02 | CWE-1395 Dev Dependency Notice | 資訊 (Info) | `package.json (bundler)` | 已確認 | 待修復 | 未複測 | 列入下個迭代套件定期升級排程 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-015-套件定期更新\|COLLAB-015]] | [[2026-10_ecommerce-web/70 資安審查/SEC-005-相依套件漏洞檢測\|SEC-005]] |
 
 > [!NOTE]
 > - 弱點確認狀態：`待確認` / `已確認` / `誤報`
@@ -105,11 +105,11 @@
 
 | 檢測領域 (Domain) | 採用工具與版本 | 檢測規則集 | 最新執行日期 | 驗證狀態 | 覆蓋限制與說明 | 對應報告鏈接 |
 |---|---|---|---|---|---|---|
-| 秘密掃描 (Secrets) | Gitleaks v8.18.0 | 全庫 Commit 歷史與產物 | 2026-10-18 | 通過 (PASS) | 覆蓋正則模式；未覆蓋私有加密金鑰 | [[2026-10_ecommerce-web/70 資安審查/SEC-002-Gitleaks掃描結果|SEC-002]] |
-| 靜態分析 (SAST) | Semgrep OSS v1.90.0 | p/default, p/owasp-top-ten | 2026-10-19 | 通過 (PASS) | 覆蓋後端 TypeScript；未覆蓋前端樣式 | [[2026-10_ecommerce-web/70 資安審查/SEC-003-Semgrep靜態掃描|SEC-003]] |
-| 動態檢測 (DAST) | OWASP ZAP v2.14.0 | 安全標頭檢測規則 | 2026-10-21 | 發現弱點 (FAIL) | 僅受控預覽端點；未執行破壞性滲透測試 | [[2026-10_ecommerce-web/70 資安審查/SEC-004-ZAP動態檢測結果|SEC-004]] |
-| 依賴掃描 (SCA) | Trivy v0.50.0 / npm audit | CVE 資料庫最新同步 | 2026-10-22 | 通過 (PASS) | 覆蓋直接與間接相依；未覆蓋私有模組 | [[2026-10_ecommerce-web/70 資安審查/SEC-005-相依套件漏洞檢測|SEC-005]] |
-| 架構與授權審查 | 手動架構稽核 | OWASP API Security | 2026-10-15 | 通過 (PASS) | 金流簽章防偽與授權校驗通過 | [[2026-10_ecommerce-web/70 資安審查/SEC-001-資安基準規劃|SEC-001]] |
+| 秘密掃描 (Secrets) | Gitleaks v8.18.0 | 全庫 Commit 歷史與產物 | 2026-10-18 | 通過 (PASS) | 覆蓋正則模式；未覆蓋私有加密金鑰 | [[2026-10_ecommerce-web/70 資安審查/SEC-002-Gitleaks掃描結果\|SEC-002]] |
+| 靜態分析 (SAST) | Semgrep OSS v1.90.0 | p/default, p/owasp-top-ten | 2026-10-19 | 通過 (PASS) | 覆蓋後端 TypeScript；未覆蓋前端樣式 | [[2026-10_ecommerce-web/70 資安審查/SEC-003-Semgrep靜態掃描\|SEC-003]] |
+| 動態檢測 (DAST) | OWASP ZAP v2.14.0 | 安全標頭檢測規則 | 2026-10-21 | 發現弱點 (FAIL) | 僅受控預覽端點；未執行破壞性滲透測試 | [[2026-10_ecommerce-web/70 資安審查/SEC-004-ZAP動態檢測結果\|SEC-004]] |
+| 依賴掃描 (SCA) | Trivy v0.50.0 / npm audit | CVE 資料庫最新同步 | 2026-10-22 | 通過 (PASS) | 覆蓋直接與間接相依；未覆蓋私有模組 | [[2026-10_ecommerce-web/70 資安審查/SEC-005-相依套件漏洞檢測\|SEC-005]] |
+| 架構與授權審查 | 手動架構稽核 | OWASP API Security | 2026-10-15 | 通過 (PASS) | 金流簽章防偽與授權校驗通過 | [[2026-10_ecommerce-web/70 資安審查/SEC-001-資安基準規劃\|SEC-001]] |
 | 外部滲透測試 | 尚未排程 | 外部黑箱滲透 | - | 未受測 (NOT_TESTED) | 尚未排程執行外部網路破壞性測試 | - |
 
 ---
@@ -118,12 +118,12 @@
 
 | 報告編號 | 審查主題與對象 | 評估模式 | 檢測工具與版本 | 執行日期 | 主要結論與驗證狀態 |
 |---|---|---|---|---|---|
-| [[2026-10_ecommerce-web/70 資安審查/SEC-006-共用授權邏輯變更增量評估|SEC-006]] | 核心授權邏輯異動之增量評估 | 增量評估 | 基準: [[2026-10_ecommerce-web/70 資安審查/SEC-001-資安基準規劃|SEC-001]] (commit:a1b2c3d) | 2026-10-22 | 授權連動驗證通過 / 通過 (PASS) |
-| [[2026-10_ecommerce-web/70 資安審查/SEC-005-相依套件漏洞檢測|SEC-005]] | 生產與開發相依套件漏洞掃描 | 依賴分析 (SCA) | Trivy v0.50.0 | 2026-10-22 | 正式相依 0 漏洞 / 通過 (PASS) |
-| [[2026-10_ecommerce-web/70 資安審查/SEC-004-ZAP動態檢測結果|SEC-004]] | 受控預覽環境安全標頭檢測 | 動態檢測 (DAST) | OWASP ZAP v2.14.0 | 2026-10-21 | 缺失 HSTS 標頭 / 發現弱點 (FAIL) |
-| [[2026-10_ecommerce-web/70 資安審查/SEC-003-Semgrep靜態掃描|SEC-003]] | 核心購物車與結帳模組 SAST | 靜態分析 (SAST) | Semgrep OSS v1.90.0 | 2026-10-19 | 0 發現 (受限於規則集) / 通過 (PASS) |
-| [[2026-10_ecommerce-web/70 資安審查/SEC-002-Gitleaks掃描結果|SEC-002]] | 全歷史與發布產物金鑰排查 | 秘密掃描 (Secrets) | Gitleaks v8.18.0 | 2026-10-18 | 確認無憑證殘留 / 通過 (PASS) |
-| [[2026-10_ecommerce-web/70 資安審查/SEC-001-資安基準規劃|SEC-001]] | 上線前資安檢測維度與工具規劃 | 規劃 | 手動架構稽核 | 2026-10-15 | 確立四大檢測維度 / 未受測 (NOT_TESTED) |
+| [[2026-10_ecommerce-web/70 資安審查/SEC-006-共用授權邏輯變更增量評估\|SEC-006]] | 核心授權邏輯異動之增量評估 | 增量評估 | 基準: [[2026-10_ecommerce-web/70 資安審查/SEC-001-資安基準規劃\|SEC-001]] (commit:a1b2c3d) | 2026-10-22 | 授權連動驗證通過 / 通過 (PASS) |
+| [[2026-10_ecommerce-web/70 資安審查/SEC-005-相依套件漏洞檢測\|SEC-005]] | 生產與開發相依套件漏洞掃描 | 依賴分析 (SCA) | Trivy v0.50.0 | 2026-10-22 | 正式相依 0 漏洞 / 通過 (PASS) |
+| [[2026-10_ecommerce-web/70 資安審查/SEC-004-ZAP動態檢測結果\|SEC-004]] | 受控預覽環境安全標頭檢測 | 動態檢測 (DAST) | OWASP ZAP v2.14.0 | 2026-10-21 | 缺失 HSTS 標頭 / 發現弱點 (FAIL) |
+| [[2026-10_ecommerce-web/70 資安審查/SEC-003-Semgrep靜態掃描\|SEC-003]] | 核心購物車與結帳模組 SAST | 靜態分析 (SAST) | Semgrep OSS v1.90.0 | 2026-10-19 | 0 發現 (受限於規則集) / 通過 (PASS) |
+| [[2026-10_ecommerce-web/70 資安審查/SEC-002-Gitleaks掃描結果\|SEC-002]] | 全歷史與發布產物金鑰排查 | 秘密掃描 (Secrets) | Gitleaks v8.18.0 | 2026-10-18 | 確認無憑證殘留 / 通過 (PASS) |
+| [[2026-10_ecommerce-web/70 資安審查/SEC-001-資安基準規劃\|SEC-001]] | 上線前資安檢測維度與工具規劃 | 規劃 | 手動架構稽核 | 2026-10-15 | 確立四大檢測維度 / 未受測 (NOT_TESTED) |
 
 ---
 
@@ -203,7 +203,7 @@
 
 | 弱點編號 | 弱點類型 / CWE | 嚴重等級 | 影響檔案與行號 | 弱點確認狀態 | 修復狀態 | 複測狀態 | 對應任務卡 |
 |---|---|---|---|---|---|---|---|
-| FIND-01 | CWE-20 Insecure Direct Object Reference | 中危 (Medium) | `src/services/cart/cart.service.ts:88` | 已確認 | 已修復 | 通過 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-008-購物車防護|COLLAB-008]] |
+| FIND-01 | CWE-20 Insecure Direct Object Reference | 中危 (Medium) | `src/services/cart/cart.service.ts:88` | 已確認 | 已修復 | 通過 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-008-購物車防護\|COLLAB-008]] |
 
 > [!NOTE]
 > - 弱點確認狀態：`待確認` / `已確認` / `誤報`
@@ -347,7 +347,7 @@
 
 | 弱點編號 | 弱點類型 / CWE | 嚴重等級 | 影響檔案與行號 | 弱點確認狀態 | 修復狀態 | 複測狀態 | 對應任務卡 |
 |---|---|---|---|---|---|---|---|
-| FIND-01 | CWE-287 Impairment of Authentication | 中危 (Medium) | `src/middleware/auth.middleware.ts:54` | 已確認 | 已修復 | 通過 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-018-共用授權重構|COLLAB-018]] |
+| FIND-01 | CWE-287 Impairment of Authentication | 中危 (Medium) | `src/middleware/auth.middleware.ts:54` | 已確認 | 已修復 | 通過 | [[2026-10_ecommerce-web/60 協作任務/COLLAB-018-共用授權重構\|COLLAB-018]] |
 
 > [!NOTE]
 > - 弱點確認狀態：`待確認` / `已確認` / `誤報`
