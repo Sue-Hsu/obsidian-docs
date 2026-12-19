@@ -73,9 +73,15 @@ if ($taskTemplate -match '(?m)^狀態維護者:\s*"Antigravity"') {
 if ($taskTemplate -notmatch '待審閱' -or $taskTemplate -notmatch '驗收交接') {
     $errors.Add("Collaboration task template must support review handoff")
 }
-if ($mapTemplate -notmatch 'FROM "<專案路徑>/60 協作任務"' -or
+if ($mapTemplate -match '```dataview' -or
+    $mapTemplate -notmatch '## 4\. 活躍協作任務' -or
     $mapTemplate -match '### 進行中任務') {
-    $errors.Add("Project Map must derive task status instead of duplicating a manual board")
+    $errors.Add("Project Map must be zero-plugin Markdown with static active-task table and no Dataview block")
+}
+foreach ($v215Tmpl in @("系統架構.md", "共用契約.md", "待辦清單.md")) {
+    if (-not (Test-Path (Join-Path $templateDir $v215Tmpl))) {
+        $errors.Add("Missing v2.15 template: resources\templates\$v215Tmpl")
+    }
 }
 if ($mapTemplate -notmatch '(?s)^---\r?\n.*?\r?\n---\r?\n> \[!FOCUS\]') {
     $errors.Add("Project Map focus pointer must immediately follow frontmatter")
