@@ -47,14 +47,14 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
    - 工單流水號自然遞增：`60 協作任務/` 工單編號跨版本不重置，永久唯一連續遞增。
    - 上線後資安持續巡檢：`70 資安審查/` 採事件驅動流水號延續記錄例行複測與依賴套件 CVE 修補。
 
-6. 冷熱資料分層、專案地圖瘦身與 AI 精準讀取架構（解決上下文膨脹與 Dataview 盲區）：
+6. 冷熱資料分層、零外掛專案地圖與 AI 精準讀取架構（解決上下文膨脹）：
    - 冷熱三層分流（Hot / Warm / Cold）：
      1. 熱區 (Hot，預設白名單)：`MAP` 焦點指針、活躍 `COLLAB`、`00 系統總覽/`（`ARCH` 含工程護欄、`CONTRACT`）、本次任務對應之模組 `SPEC`。
      2. 溫區 (Warm，按需調閱)：`60 協作任務/BACKLOG-待辦清單.md`、`02 維運與指南/`（`CHANGELOG`、SOP）、`70 資安審查/SEC-000`、`30 AI 提案/`、與本次無關之其他模組 `SPEC`。
      3. 冷區 (Cold，預設禁掃)：`15 需求訪談/`、`20 研究/`、`60 協作任務/已結案/`、`03 驗收紀錄/`、`04 審閱歷史/`、`70 資安審查/SEC-001+`。僅在使用者明確點名或需追查「當初為何如此設計」時才讀取。
-   - 地圖瘦身與焦點指針：`10 專案地圖/MAP-<專案名稱>.md` 頂部的 `> [!FOCUS]` 控制在 5 行內（當前里程碑、活躍任務卡、中斷點、緊接下一步、一句資安態勢）；內文僅維持「系統基線」、「業務模組索引表」與「溫／冷區入口」，不逐條羅列歷史清單。
-   - 獨立待辦與即時結案歸檔：未排程之未來點子、技術債與暫緩事項一律獨立記錄於 `60 協作任務/BACKLOG-待辦清單.md`（溫區），不堆積在 `[!FOCUS]`。凡驗收通過並標記 `狀態: 完成` 之任務卡，立即移入 `60 協作任務/已結案/`，保持活躍任務目錄乾淨。
-   - 局部揭露與 MCP DQL 輔助：讀取單檔超過 150 行時，優先使用 `get_note_outline` 查閱標題大綱，再用 `get_vault_file_partial` 僅讀取相關章節；跨目錄聚合查詢則優先透過 MCP DQL（若未安裝 Dataview，自動降級為讀取 `> [!FOCUS]` 與指定活躍卡片）。
+   - 零外掛純 Markdown 專案地圖：`10 專案地圖/MAP-<專案名稱>.md` 不依賴任何社群外掛；頂部 `> [!FOCUS]` 控制在 5 行內（當前里程碑、活躍任務卡、中斷點、緊接下一步、一句資安態勢），內文僅維持「系統基線」、「業務模組索引表」、「活躍協作任務靜態表（僅列未結案工單）」與「溫／冷區入口」，不逐條羅列歷史清單。
+   - 獨立待辦與即時結案歸檔：未排程之未來點子、技術債與暫緩事項一律獨立記錄於 `60 協作任務/BACKLOG-待辦清單.md`（溫區），不堆積在 `[!FOCUS]`。凡驗收通過並標記 `狀態: 完成` 之任務卡，立即移入 `60 協作任務/已結案/` 並自 `MAP` 活躍表與 `[!FOCUS]` 移除，保持活躍任務目錄乾淨。
+   - 原生 MCP 輕量查詢與局部揭露：優先使用 `list_vault_files`／`get_vault_tree` 掌握目錄結構，以 `get_note_properties`／`list_property_values`／`search_vault` 查詢 Frontmatter 屬性；讀取單檔超過 150 行時，先呼叫 `get_note_outline` 查閱標題大綱，再用 `get_vault_file_partial` 僅讀取相關章節。
 
 7. 獨立自包含與本專案專屬作業 (Self-Contained & Project-Scoped)：
    - 100% 自包含標準：本技能已完整內建所有目錄架構、Frontmatter 欄位、章節範本（`resources/templates/`）與模組化對照範例（[references/examples.md](references/examples.md) 與 `references/examples/`）。
@@ -210,7 +210,7 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
    - 全程優先透過專用 Obsidian MCP 工具（`list_vault_files`, `get_vault_file`, `create_vault_file`, `patch_vault_file` 等）讀寫目標筆記。
    - 斷線主動提醒：若環境未掛載 MCP 或連線異常，先主動提醒使用者檢查 Obsidian MCP 連線狀態，經使用者確認後再採用本機檔案讀寫備援模式。
    - MCP 回寫修剪 (Content Sanitization)：呼叫 `get_vault_file` 時外掛系統會在末尾附加 `URI: obsidian://open?...`，在進行回寫或編輯時主動過濾該字尾，確保磁碟中檔案格式乾淨純粹。
-   - MCP Dataview 查詢調用：跨目錄、跨狀態或多維度數據聚合時，依目前環境提供的工具調用 DQL（例如 Codex 環境使用 `search_vault` 搭配 `queryType: "dataview"`；其他環境依工具清單確認，不假定固定名稱），取得結構化數據。若回傳 `dataview_not_installed`，自動降級為讀取專案地圖現況焦點指針與指定卡片。
+   - MCP 輕量查詢與局部讀取：跨檔案篩選狀態或屬性時，優先使用 Obsidian MCP 原生 Metadata 查詢工具（`get_vault_tree`、`get_note_properties`、`list_property_values`、`search_vault`）；讀取大檔優先搭配 `get_note_outline` 與 `get_vault_file_partial`，避免全量載入無關內容。
 
 2. 連線異常通報：
    - 若 MCP 連線失敗，依 [references/mcp-troubleshooting.md](references/mcp-troubleshooting.md) 指引主動提示使用者檢查 Obsidian 運行狀態。
@@ -264,5 +264,5 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
    - 嚴格區分「文件狀態」、「分析結論」、「實作進度」、「驗證結果」、「使用者確認」與「發布授權」的語意。
 4. 漸進式載入與獨立運行保證：
    - 詳細路由決策、Repo 雙軌協調與常見外部 Skill 映射，請於需要跨 Skill 協作時按需讀取 [references/external-skill-interop.md](references/external-skill-interop.md)。
-   - 無縫共存：專案資料夾命名統一採用 `YYYY-MM_<專案名稱>`；任務卡為進度的單一事實來源，專案地圖透過 `> [!FOCUS]` 指針與 Dataview 索引。
+   - 無縫共存：專案資料夾命名統一採用 `YYYY-MM_<專案名稱>`；任務卡為進度的單一事實來源，專案地圖透過 `> [!FOCUS]` 指針與精簡靜態活躍工單表提供純 Markdown 導航。
    - 技能自包含性：即使外部 Skill 未安裝或暫時不可用，`obsidian-docs` 仍具備獨立完成所有文件治理與開發輔助的能力。

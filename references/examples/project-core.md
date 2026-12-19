@@ -54,14 +54,10 @@
 | 購物車與結帳 | [[2026-10_ecommerce-web/50 專案文件/01 模組規格/SPEC-購物車與結帳\|SPEC-購物車與結帳]] | PostgreSQL + 藍新 Webhook |
 | 商品與庫存 | [[2026-10_ecommerce-web/50 專案文件/01 模組規格/SPEC-商品與庫存\|SPEC-商品與庫存]] | PostgreSQL + Redis |
 
-## 4. 活躍協作任務（選用 Dataview）
-
-```dataview
-TABLE 狀態, 負責AI, 狀態維護者, 修改日期
-FROM "2026-10_ecommerce-web/60 協作任務"
-WHERE !contains(file.folder, "已結案") AND file.name != "BACKLOG-待辦清單"
-SORT 修改日期 DESC
-```
+## 4. 活躍協作任務（僅列未結案工單）
+| 任務卡 | 所屬模組 | 狀態 | 更新日期 |
+|---|---|---|---|
+| [[2026-10_ecommerce-web/60 協作任務/COLLAB-003-金流Webhook串接\|COLLAB-003 金流Webhook串接]] | 購物車與結帳 | 進行中 | 2026-10-15 |
 
 ## 5. 溫區與冷區入口（預設不主動讀取，按需調閱）
 - 產品待辦清單（溫區）：[[2026-10_ecommerce-web/60 協作任務/BACKLOG-待辦清單|BACKLOG 待辦清單]]
@@ -172,14 +168,10 @@ SORT 修改日期 DESC
 - 核心功能：網頁靜態與動態資料結構化萃取。
 - 本地專案說明文件：`docs/PROJECT.md`
 
-## 2. 協作任務（選用 Dataview）
-
-```dataview
-TABLE 狀態, 負責AI, 狀態維護者, 修改日期
-FROM "※_SKILL/2026-10_data-scraper/60 協作任務"
-WHERE file.name != "已結案"
-SORT 修改日期 DESC
-```
+## 2. 活躍協作任務（僅列未結案工單）
+| 任務卡 | 所屬模組 | 狀態 | 更新日期 |
+|---|---|---|---|
+| [[※_SKILL/2026-10_data-scraper/60 協作任務/DEV-002-動態渲染管線\|DEV-002 動態渲染管線]] | 動態擷取 | 進行中 | 2026-10-15 |
 
 ## 3. 導航
 - 技能入口說明：`docs/PROJECT.md`

@@ -4,11 +4,11 @@
 
 ---
 
-## 推薦外掛與雙軌讀取架構
+## 零外掛與冷熱分層讀取架構
 
-為在 Obsidian 中獲得最佳視覺看板體驗，建議搭配以下社群外掛：
-- Dataview 外掛（推薦）：專案地圖與協作任務卡中內嵌 Dataview 查詢代碼塊，能在 Obsidian 前端為人類使用者提供即時動態看板與關聯卡片清單。
-- 雙軌解耦設計：AI 代理人原生讀取純文字 Markdown，無法直接看見 DataviewJS 的動態渲染結果。因此技能採用「專案地圖焦點指針優先、MCP DQL 即時查詢輔助」的雙軌架構。即便未安裝 Dataview 外掛（或查詢回傳 `dataview_not_installed`），亦會自動降級讀取專案地圖焦點指針，完全不影響 AI 進行筆記讀寫、狀態追蹤與知識治理。
+本技能採用 100% 純 Markdown 設計，不依賴任何 Obsidian 社群外掛，同時兼顧人類瀏覽直覺與 AI Agent 低 Token 精準讀取：
+- 冷熱三層分流（Hot / Warm / Cold）：將專案筆記明確區分為熱區（`MAP`、`00 系統總覽/`、目標模組 `SPEC`、活躍 `COLLAB`）、溫區（`BACKLOG`、`CHANGELOG`、`SEC-000`）與冷區（歷史訪談、審查報告、`已結案/` 工單），開發時預設只載入熱區。
+- 靜態索引與局部讀取：專案地圖改採頂部 5 行 `> [!FOCUS]`、業務模組索引表與精簡活躍工單靜態表；搭配 Obsidian 原生 MCP 工具（`get_vault_tree`、`get_note_properties`、`get_note_outline` ＋ `get_vault_file_partial`）精準存取，避免全庫掃描與上下文膨脹。
 
 ---
 
@@ -29,16 +29,20 @@ obsidian-docs/
 │       ├── release.md                # 中大型架構與發布手冊範例
 │       └── external-eval.md          # 外部工具評估報告範例
 ├── resources/
-│   └── templates/                    # 12 份標準 Markdown 範本庫
+│   └── templates/                    # 16 份標準 Markdown 範本庫
 │       ├── 專案地圖.md
+│       ├── 系統架構.md
+│       ├── 共用契約.md
 │       ├── 產品規格.md
 │       ├── 協作任務.md
+│       ├── 待辦清單.md
 │       ├── 需求訪談.md
 │       ├── 研究筆記.md
 │       ├── 變更紀錄.md
 │       ├── 通用文件.md
 │       ├── 跨專案決策.md
 │       ├── AI 提案.md
+│       ├── 外部成果.md
 │       ├── 外部評估.md
 │       ├── 資安審查.md
 │       └── 資安總覽.md

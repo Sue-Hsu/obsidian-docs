@@ -68,11 +68,10 @@
 > - 可能原因：Obsidian 應用程式未開啟、MCP Connector 外掛未啟用，或連接埠衝突。
 > - 建議動作：請檢查 Obsidian 中的 Local REST API / MCP Connector 外掛是否處於 Running 狀態。
 >
-### 2.3 Dataview 外掛未安裝或查詢失敗 (dataview_not_installed)
-當調用 DQL 查詢工具回傳 `dataview_not_installed`、`dataview_not_ready` 或 `dataview_query_failed` 時：
-- 根本原因：使用者尚未安裝或啟用 Obsidian Dataview 社群外掛，或索引尚未建置完成。
-- 平滑降級機制：Agent 無需中斷工作流，立即切換為「靜態地圖索引模式」，改為讀取 `10 專案地圖/MAP-<專案名稱>.md` 頂部的 `> [!FOCUS]` 現況焦點指針，並精準存取目標卡片。
-- 選用建議：在交付對話中以簡潔提示告知使用者可按需安裝 Dataview 外掛以獲得前端動態看板體驗。
+### 2.3 輕量查詢與大檔讀取建議（零外掛模式）
+本技能不依賴第三方查詢外掛；若單次全文讀取回應過長或被截斷：
+- 結構與屬性查詢：優先呼叫 `list_vault_files`、`get_vault_tree`、`get_note_properties` 或 `search_vault` 縮小範圍。
+- 大檔局部讀取：對超過 150 行之筆記，先呼叫 `get_note_outline` 取得標題行號，再用 `get_vault_file_partial` 僅讀取目標章節，避免整份載入造成上下文膨脹。
 
 ---
 
