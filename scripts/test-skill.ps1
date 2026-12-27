@@ -78,10 +78,26 @@ if ($mapTemplate -match '```dataview' -or
     $mapTemplate -match '### 進行中任務') {
     $errors.Add("Project Map must be zero-plugin Markdown with static active-task table and no Dataview block")
 }
-foreach ($v215Tmpl in @("系統架構.md", "共用契約.md", "待辦清單.md")) {
+foreach ($v215Tmpl in @("系統架構.md", "共用契約.md", "介面契約.md", "待辦清單.md")) {
     if (-not (Test-Path (Join-Path $templateDir $v215Tmpl))) {
-        $errors.Add("Missing v2.15 template: resources\templates\$v215Tmpl")
+        $errors.Add("Missing core template: resources\templates\$v215Tmpl")
     }
+}
+$archTemplate = [System.IO.File]::ReadAllText((Join-Path $templateDir "系統架構.md"), [System.Text.Encoding]::UTF8)
+if ($archTemplate -notmatch '自動化守門') {
+    $errors.Add("System architecture template must include automated guardrail column (自動化守門)")
+}
+$uiTemplatePath = Join-Path $templateDir "介面契約.md"
+if (Test-Path $uiTemplatePath) {
+    $uiTemplate = [System.IO.File]::ReadAllText($uiTemplatePath, [System.Text.Encoding]::UTF8)
+    if ($uiTemplate -notmatch '(?m)^類型:\s*介面契約' -or
+        $uiTemplate -notmatch '全站共用 UI 元件唯一入口註冊表' -or
+        $uiTemplate -notmatch '自動化守門') {
+        $errors.Add("UI contract template must contain 類型: 介面契約, shared UI registry, and automated guardrail mapping")
+    }
+}
+if ($taskTemplate -notmatch 'UI-共用介面與互動契約' -or $taskTemplate -notmatch '跨模組一致性檢核') {
+    $errors.Add("Collaboration task template must reference optional UI contract and cross-module consistency checklist")
 }
 if ($mapTemplate -notmatch '(?s)^---\r?\n.*?\r?\n---\r?\n> \[!FOCUS\]') {
     $errors.Add("Project Map focus pointer must immediately follow frontmatter")
@@ -141,8 +157,10 @@ foreach ($tmpl in $existingTemplates) {
     }
 }
 
-# 8. Check Markdown table wiki-links use escaped pipes (\|)
+# 8. Check Markdown table wiki-links use escaped pipes (\|) and consistent column counts
 $tableCheckFiles = @()
+$tableCheckFiles += Get-Item $skillMdPath
+$tableCheckFiles += Get-ChildItem -Path (Join-Path $skillRoot "references") -Filter "*.md"
 $tableCheckFiles += Get-ChildItem -Path $templateDir -Filter "*.md"
 $examplesDir = Join-Path $skillRoot "references\examples"
 if (Test-Path $examplesDir) {
@@ -150,9 +168,21 @@ if (Test-Path $examplesDir) {
 }
 foreach ($f in $tableCheckFiles) {
     $lines = [System.IO.File]::ReadAllLines($f.FullName, [System.Text.Encoding]::UTF8)
+    $expectedCols = $null
     for ($i = 0; $i -lt $lines.Count; $i++) {
-        if ($lines[$i] -match '^\|.*\[\[[^\]\\]+\|') {
-            $errors.Add("Unescaped wiki-link pipe inside Markdown table at $($f.Name):$($i + 1) (use [[path\|alias]])")
+        $line = $lines[$i]
+        if ($line -match '^\|.*\|$' -and $line -notmatch '^\|\s*$') {
+            if ($line -match '\[\[[^\]\\]+\|') {
+                $errors.Add("Unescaped wiki-link pipe inside Markdown table at $($f.Name):$($i + 1) (use [[path\|alias]])")
+            }
+            $unescapedPipes = ([regex]::Matches($line, '(?<!\\)\|')).Count
+            if ($null -eq $expectedCols) {
+                $expectedCols = $unescapedPipes
+            } elseif ($unescapedPipes -ne $expectedCols) {
+                $errors.Add("Markdown table column mismatch at $($f.Name):$($i + 1) (expected $expectedCols pipes, got $unescapedPipes)")
+            }
+        } else {
+            $expectedCols = $null
         }
     }
 }

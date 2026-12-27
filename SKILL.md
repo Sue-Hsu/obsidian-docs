@@ -27,7 +27,7 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
    - 微小型專案（檔案數 ≤ 15 篇、單一 SPEC ≤ 12 KB 且為單一業務模組）：維持極簡的一級扁平分類（`00`～`90` 直屬放檔，如 `50 專案文件/SPEC-產品規格.md`、`50 專案文件/CHANGELOG.md`），不預先增加多餘目錄層級。
    - 中大型／多模組專案（檔案數 > 15 篇、單一 SPEC > 12 KB 或具 2 個以上獨立業務模組）：
      自動啟用 `50 專案文件/` 的兩層明確分流架構（至多兩層目錄，符合 MECE 原則）：
-     1. `50 專案文件/00 系統總覽/`（熱區）：薄且穩定的全局技術基線，含 `ARCH-系統架構與技術基線.md`（內建「工程護欄與已知禁忌」專章，記錄防過度讀寫、限流、平台踩坑等 Do & Don't）與 `CONTRACT-共用資料與儲存契約.md`。
+     1. `50 專案文件/00 系統總覽/`（熱區）：薄且穩定的全局技術基線，含 `ARCH-系統架構與技術基線.md`（內建「工程護欄與已知禁忌」專章及自動化守門映射，記錄防過度讀寫、限流、平台踩坑等 Do & Don't）、`CONTRACT-共用資料與儲存契約.md`，以及具前端／客戶端介面之多模組專案按需啟用的 `UI-共用介面與互動契約.md`（純 CLI 或純後端專案維持未用不建原則）。
      2. `50 專案文件/01 模組規格/`（熱區）：按業務領域獨立拆分之現行生效規格（`SPEC-<模組>.md`，建議單檔 5～12 KB），開發單一模組時只讀該模組，避免耦合膨脹。
      3. `50 專案文件/02 維運與指南/`（溫區）：SOP、部署手冊、災備指引、`CHANGELOG.md`。
      4. `50 專案文件/03 驗收紀錄/`（冷區，按需）：工程驗收矩陣、跨模組核對等品質證據。
@@ -49,12 +49,13 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
 
 6. 冷熱資料分層、零外掛專案地圖與 AI 精準讀取架構（解決上下文膨脹）：
    - 冷熱三層分流（Hot / Warm / Cold）：
-     1. 熱區 (Hot，預設白名單)：`MAP` 焦點指針、活躍 `COLLAB`、`00 系統總覽/`（`ARCH` 含工程護欄、`CONTRACT`）、本次任務對應之模組 `SPEC`。
+     1. 熱區 (Hot，預設白名單)：`MAP` 焦點指針、活躍 `COLLAB`、`00 系統總覽/`（`ARCH` 含工程護欄、`CONTRACT`，以及具前端介面專案按需啟用的 `UI`）、本次任務對應之模組 `SPEC`。
      2. 溫區 (Warm，按需調閱)：`60 協作任務/BACKLOG-待辦清單.md`、`02 維運與指南/`（`CHANGELOG`、SOP）、`70 資安審查/SEC-000`、`30 AI 提案/`、與本次無關之其他模組 `SPEC`。
      3. 冷區 (Cold，預設禁掃)：`15 需求訪談/`、`20 研究/`、`60 協作任務/已結案/`、`03 驗收紀錄/`、`04 審閱歷史/`、`70 資安審查/SEC-001+`。僅在使用者明確點名或需追查「當初為何如此設計」時才讀取。
    - 零外掛純 Markdown 專案地圖：`10 專案地圖/MAP-<專案名稱>.md` 不依賴任何社群外掛；頂部 `> [!FOCUS]` 控制在 5 行內（當前里程碑、活躍任務卡、中斷點、緊接下一步、一句資安態勢），內文僅維持「系統基線」、「業務模組索引表」、「活躍協作任務靜態表（僅列未結案工單）」與「溫／冷區入口」，不逐條羅列歷史清單。
    - 獨立待辦與即時結案歸檔：未排程之未來點子、技術債與暫緩事項一律獨立記錄於 `60 協作任務/BACKLOG-待辦清單.md`（溫區），不堆積在 `[!FOCUS]`。凡驗收通過並標記 `狀態: 完成` 之任務卡，立即移入 `60 協作任務/已結案/` 並自 `MAP` 活躍表與 `[!FOCUS]` 移除，保持活躍任務目錄乾淨。
    - 原生 MCP 輕量查詢與局部揭露：優先使用 `list_vault_files`／`get_vault_tree` 掌握目錄結構，以 `get_note_properties`／`list_property_values`／`search_vault` 查詢 Frontmatter 屬性；讀取單檔超過 150 行時，先呼叫 `get_note_outline` 查閱標題大綱，再用 `get_vault_file_partial` 僅讀取相關章節。
+   - 文件治理與專案常駐規則職責分工：`obsidian-docs` 負責在熱區文件（`ARCH`、`CONTRACT`、`UI`）與範本中沉澱可追溯的跨模組契約與自動化守門映射；各專案則在 Repo 的 `GEMINI.md`／`AGENTS.md` 維護精簡常駐速查表，並將反覆踩雷且可靜態檢查的紅線落地為專案自動化契約測試或 Linter 規則。
 
 7. 獨立自包含與本專案專屬作業 (Self-Contained & Project-Scoped)：
    - 100% 自包含標準：本技能已完整內建所有目錄架構、Frontmatter 欄位、章節範本（`resources/templates/`）與模組化對照範例（[references/examples.md](references/examples.md) 與 `references/examples/`）。
@@ -116,8 +117,9 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
    - 若為既有專案，嚴格依序執行四步白名單讀取：
      1. 指針與模組定位：讀取 `10 專案地圖/MAP-<專案名稱>.md` 頂部 `> [!FOCUS]` 與「業務模組索引表」，鎖定當前目標里程碑、活躍任務卡與所屬模組。
      2. 讀取活躍任務卡：若 `[!FOCUS]` 指向進行中任務卡，讀取該卡（`60 協作任務/COLLAB-xxx.md`）的「本次限定讀取規格與章節」、AC 與交接斷點。
-     3. 按模組精準讀檔＋局部揭露：讀取 `00 系統總覽/`（`ARCH` 含工程護欄、`CONTRACT`）與本次目標模組的 `SPEC-<模組>.md`。若目標檔案超過 150 行，優先以 `get_note_outline` 查標題大綱，再用 `get_vault_file_partial` 僅讀相關章節。
+     3. 按模組精準讀檔＋局部揭露：讀取 `00 系統總覽/`（`ARCH` 含工程護欄、`CONTRACT` 及若已啟用的 `UI`）與本次目標模組的 `SPEC-<模組>.md`。若目標檔案超過 150 行，優先以 `get_note_outline` 查標題大綱，再用 `get_vault_file_partial` 僅讀相關章節。
      4. 溫／冷區硬性隔離：除使用者明確指定，或當前任務明確屬於規劃（讀 `BACKLOG`）、部署發布（讀 `CHANGELOG`）、資安作業（讀 `SEC-000`）或追查決策原因外，預設跳過所有溫區與冷區檔案，禁止全目錄掃描。
+   - 日常小改動防漏規則（無任務卡改動必核對系統總覽）：即使 `[!FOCUS]` 目前無進行中任務卡，只要使用者提出跨模組調整、介面改版或新增 UI／API 行為，Agent 於動手修改前仍須先核對 `50 專案文件/00 系統總覽/` 內既有熱區檔（`ARCH`、`CONTRACT` 及若存在的 `UI`），確認共用元件唯一入口與工程紅線後再實作。
    - 若為全新專案：建立專案目錄與 `10 專案地圖/MAP-<專案名稱>.md`（包含初始 `> [!FOCUS]` 區塊），其他分類目錄在首次建檔時才建立。
 
 ### 步驟二：動態分類、路由與自適應演進
@@ -140,7 +142,7 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
 
 2. 中大型／多模組專案（檔案數 > 15 篇、單一 SPEC > 12 KB 或 ≥ 2 個獨立業務模組）：
    - 自動啟用 `50 專案文件/` 兩層明確分流：
-     - `50 專案文件/00 系統總覽/`（熱區）：`ARCH-系統架構與技術基線.md`（含工程護欄專章）、`CONTRACT-共用資料與儲存契約.md`。
+     - `50 專案文件/00 系統總覽/`（熱區）：`ARCH-系統架構與技術基線.md`（含工程護欄與自動化守門映射）、`CONTRACT-共用資料與儲存契約.md`，以及具前端介面專案按需啟用的 `UI-共用介面與互動契約.md`（純 CLI／後端免建）。
      - `50 專案文件/01 模組規格/`（熱區）：按業務領域切分 `SPEC-<模組>.md`（建議 5～12 KB）。
      - `50 專案文件/02 維運與指南/`（溫區）：SOP、部署手冊、災備指引、`CHANGELOG.md`。
      - `50 專案文件/03 驗收紀錄/`（冷區，按需）：工程驗收矩陣、跨模組核對等品質證據。
@@ -170,8 +172,9 @@ description: Classify, create, and maintain project notes in Obsidian whenever t
 | **需求訪談與方案對齊** | `15 需求訪談/` | `需求訪談.md` | [project-core.md](references/examples/project-core.md) #範例二引用 | `INTV-<流水號>-<主題>.md` | `類型: 需求訪談`、`訪談編號`、記錄所有候選矩陣 |
 | **技術調研與實驗紀錄** | `20 研究/` | `研究筆記.md` | [project-core.md](references/examples/project-core.md) | `RES-<流水號>-<主題>.md` | `類型: 研究筆記`、`來源`、方案優缺點比對 |
 | **架構改善與未定提案** | `30 AI 提案/` | `AI提案.md` | - | `PROP-<流水號>-<主題>.md` | `類型: AI 提案`、`狀態: 提案中`、待審核決策點 |
-| 系統架構與工程護欄 | `50 專案文件/00 系統總覽/` | `系統架構.md` | [project-core.md](references/examples/project-core.md) #範例一引用 | `ARCH-系統架構與技術基線.md` | `類型: 系統架構`、技術棧、安全邊界、工程護欄（Do & Don't） |
+| 系統架構與工程護欄 | `50 專案文件/00 系統總覽/` | `系統架構.md` | [project-core.md](references/examples/project-core.md) #範例一引用 | `ARCH-系統架構與技術基線.md` | `類型: 系統架構`、技術棧、安全邊界、工程護欄（Do & Don't）與自動化守門映射 |
 | 跨模組共用資料契約 | `50 專案文件/00 系統總覽/` | `共用契約.md` | [project-core.md](references/examples/project-core.md) #範例一引用 | `CONTRACT-共用資料與儲存契約.md` | `類型: 共用契約`、共用 Schema、儲存路徑、加密與 API 約定 |
+| 跨模組共用介面與互動契約 | `50 專案文件/00 系統總覽/` | `介面契約.md` | [project-core.md](references/examples/project-core.md) #範例一引用 | `UI-共用介面與互動契約.md` | `類型: 介面契約`、按需啟用（具前端介面）、共用元件註冊表、互動契約與響應式基線 |
 | 業務模組規格 (SSOT) | `50 專案文件/` 或 `01 模組規格/` | `產品規格.md` | [project-core.md](references/examples/project-core.md) #範例二 | `SPEC-<模組名稱>.md` | `類型: 產品規格`、`模組`、`依賴契約`、單檔建議 5～12 KB |
 | 專案維運與變更歷程 | `50 專案文件/` 或 `02 維運與指南/` | `變更紀錄.md`、`通用文件.md` | [project-core.md](references/examples/project-core.md) | `CHANGELOG.md`、`SOP-xxx.md` | `類型: 變更紀錄` / `通用文件`（溫區，日常開發預設不全文讀） |
 | 具體專案任務與指派 | `60 協作任務/` | `協作任務.md` | [project-core.md](references/examples/project-core.md) #範例一引用 | `COLLAB-<流水號>-<主題>.md` | `類型: 協作任務`、`所屬模組`、限定讀檔範圍、結案即移入 `已結案/` |

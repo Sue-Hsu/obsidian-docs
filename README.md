@@ -29,10 +29,11 @@ obsidian-docs/
 │       ├── release.md                # 中大型架構與發布手冊範例
 │       └── external-eval.md          # 外部工具評估報告範例
 ├── resources/
-│   └── templates/                    # 16 份標準 Markdown 範本庫
+│   └── templates/                    # 17 份標準 Markdown 範本庫
 │       ├── 專案地圖.md
 │       ├── 系統架構.md
 │       ├── 共用契約.md
+│       ├── 介面契約.md
 │       ├── 產品規格.md
 │       ├── 協作任務.md
 │       ├── 待辦清單.md
